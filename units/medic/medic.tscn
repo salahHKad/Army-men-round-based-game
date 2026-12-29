@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://k8oav1obbtdy"]
+
+[ext_resource type="Texture2D" uid="uid://ly0yulq2o3eq" path="res://assets/sprites/Medic 1.png" id="4_mn18v"]
+[ext_resource type="PackedScene" path="res://units/soldier/soldier.tscn" id="base"]
+[ext_resource type="Resource" uid="uid://nc2f1o3ohwj5" path="res://units/medic/medic_data.tres" id="data"]
+[ext_resource type="Script" uid="uid://b8rgwcfkniwwt" path="res://units/medic/medic.gd" id="script"]
+
+[node name="Medic" unique_id=1510751837 instance=ExtResource("base")]
+script = ExtResource("script")
+unit_data = ExtResource("data")
+
+[node name="Sprite3D" parent="Visual" index="0"]
+texture = ExtResource("4_mn18v")

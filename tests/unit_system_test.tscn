@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://bpbxqvxxanuao"]
+
+[ext_resource type="Script" uid="uid://u2jkoh30e4y7" path="res://tests/unit_system_test.gd" id="1"]
+
+[node name="UnitSystemTest" type="Node3D" unique_id=1144364593]
+script = ExtResource("1")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=344236803]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 5)

@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://ci1l7fe6ut2q2"]
+
+[ext_resource type="Texture2D" uid="uid://dm42lrximvfwv" path="res://assets/sprites/Rifleman.png" id="4_4icgh"]
+[ext_resource type="PackedScene" path="res://units/soldier/soldier.tscn" id="base"]
+[ext_resource type="Resource" uid="uid://c7kpu1jps6auv" path="res://units/rifleman/rifleman_data.tres" id="data"]
+[ext_resource type="Script" uid="uid://bwa6fvp64q7hp" path="res://units/rifleman/rifleman.gd" id="script"]
+
+[node name="Rifleman" unique_id=713460494 instance=ExtResource("base")]
+script = ExtResource("script")
+unit_data = ExtResource("data")
+
+[node name="Sprite3D" parent="Visual" index="0"]
+texture = ExtResource("4_4icgh")

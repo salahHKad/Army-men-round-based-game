@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="UnitData" format=3 uid="uid://blgioudgj1tnh"]
+
+[ext_resource type="Script" uid="uid://5dmm1wdylbx7" path="res://actions/soldier_action.gd" id="base"]
+[ext_resource type="Script" uid="uid://dxp6owmwm1vqc" path="res://units/soldier/unit_data.gd" id="data"]
+[ext_resource type="Script" uid="uid://cksad6rfw4yfp" path="res://actions/throw_action.gd" id="throw_script"]
+
+[sub_resource type="Resource" id="throw"]
+script = ExtResource("throw_script")
+display_name = "Throw"
+ap_cost = 3
+
+[resource]
+script = ExtResource("data")
+class_display_name = "Grenadier"
+max_health = 110
+actions = Array[ExtResource("base")]([SubResource("throw")])

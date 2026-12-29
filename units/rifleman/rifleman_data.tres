@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="UnitData" format=3 uid="uid://c7kpu1jps6auv"]
+
+[ext_resource type="Script" uid="uid://5dmm1wdylbx7" path="res://actions/soldier_action.gd" id="base"]
+[ext_resource type="Script" uid="uid://dxp6owmwm1vqc" path="res://units/soldier/unit_data.gd" id="data"]
+[ext_resource type="Script" uid="uid://bp06qjaxwxbck" path="res://actions/shoot_action.gd" id="shoot_script"]
+
+[sub_resource type="Resource" id="shoot"]
+script = ExtResource("shoot_script")
+display_name = "Shoot"
+ap_cost = 2
+
+[resource]
+script = ExtResource("data")
+class_display_name = "Rifleman"
+actions = Array[ExtResource("base")]([SubResource("shoot")])

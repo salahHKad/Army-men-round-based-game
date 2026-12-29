@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://dhauqhbm8dlab"]
+
+[ext_resource type="Texture2D" uid="uid://dpm8i5r7arime" path="res://assets/sprites/Grenadier.png" id="4_dbyaj"]
+[ext_resource type="PackedScene" path="res://units/soldier/soldier.tscn" id="base"]
+[ext_resource type="Resource" uid="uid://blgioudgj1tnh" path="res://units/grenadier/grenadier_data.tres" id="data"]
+[ext_resource type="Script" uid="uid://3jxnua7yeks1" path="res://units/grenadier/grenadier.gd" id="script"]
+
+[node name="Grenadier" unique_id=624653013 instance=ExtResource("base")]
+script = ExtResource("script")
+unit_data = ExtResource("data")
+
+[node name="Sprite3D" parent="Visual" index="0"]
+texture = ExtResource("4_dbyaj")
