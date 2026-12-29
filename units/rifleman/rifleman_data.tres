@@ -3,13 +3,21 @@
 [ext_resource type="Script" uid="uid://5dmm1wdylbx7" path="res://actions/soldier_action.gd" id="base"]
 [ext_resource type="Script" uid="uid://dxp6owmwm1vqc" path="res://units/soldier/unit_data.gd" id="data"]
 [ext_resource type="Script" uid="uid://bp06qjaxwxbck" path="res://actions/shoot_action.gd" id="shoot_script"]
+[ext_resource type="Script" path="res://actions/aim_action.gd" id="aim_script"]
 
 [sub_resource type="Resource" id="shoot"]
 script = ExtResource("shoot_script")
+id = &"shoot"
 display_name = "Shoot"
 ap_cost = 2
+
+[sub_resource type="Resource" id="aim"]
+script = ExtResource("aim_script")
+id = &"aim"
+display_name = "Aim"
+ap_cost = 5
 
 [resource]
 script = ExtResource("data")
 class_display_name = "Rifleman"
-actions = Array[ExtResource("base")]([SubResource("shoot")])
+actions = Array[ExtResource("base")]([SubResource("shoot"), SubResource("aim")])

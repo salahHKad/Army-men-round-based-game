@@ -6,6 +6,7 @@
 
 [sub_resource type="Resource" id="throw"]
 script = ExtResource("throw_script")
+id = &"throw"
 display_name = "Throw"
 ap_cost = 3
 

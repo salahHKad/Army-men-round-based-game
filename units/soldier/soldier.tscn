@@ -1,6 +1,7 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://units/soldier/soldier.gd" id="1"]
+[ext_resource type="Script" path="res://units/soldier/soldier_visual.gd" id="2"]
 
 [sub_resource type="CapsuleShape3D" id="shape"]
 radius = 0.3
@@ -22,6 +23,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
 shape = SubResource("shape")
 
 [node name="Visual" type="Node3D" parent="."]
+script = ExtResource("2")
 
 [node name="Sprite3D" type="Sprite3D" parent="Visual"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)

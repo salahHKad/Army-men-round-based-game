@@ -42,6 +42,23 @@ func _ready() -> void:
 	medic.unit_data.actions[1].execute(medic, rifleman)
 	_check("other units unaffected", medic.current_health == medic.get_max_health())
 
+	print("\n--- AP ---")
+	_check("rifleman starts with 10", rifleman.current_ap == 10)
+	_check("medic starts with 15", medic.current_ap == 15)
+	_check("grenadier starts with 10", grenadier.current_ap == 10)
+	medic.set_ap(3)
+	_check("set AP", medic.current_ap == 3)
+	_check("other units keep their AP", grenadier.current_ap == 10)
+	medic.refill_ap()
+	_check("refill", medic.current_ap == 15)
+	medic.set_ap(-5)
+	_check("AP stops at 0", medic.current_ap == 0)
+	medic.set_ap(999)
+	_check("AP stops at max", medic.current_ap == 15)
+	rifleman.set_ap(0)
+	rifleman.refill_ap()
+	_check("dead unit not refilled", rifleman.current_ap == 0)
+
 	print("\nDone. Failures: %d" % _failures)
 
 
@@ -51,6 +68,8 @@ func _spawn(scene: PackedScene, team: int, at: Vector3) -> Soldier:
 	soldier.position = at
 	soldier.health_changed.connect(
 		func(hp: int, max_hp: int) -> void: print("%s health: %d/%d" % [soldier.get_label(), hp, max_hp]))
+	soldier.ap_changed.connect(
+		func(ap: int, max_ap: int) -> void: print("%s AP: %d/%d" % [soldier.get_label(), ap, max_ap]))
 	soldier.died.connect(_on_died)
 	add_child(soldier)
 	print("Spawned %s with %d HP" % [soldier.get_label(), soldier.current_health])

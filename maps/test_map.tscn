@@ -1,0 +1,112 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://turns/turn_manager.gd" id="manager"]
+[ext_resource type="Resource" path="res://turns/turn_rules.tres" id="rules"]
+[ext_resource type="Script" path="res://controls/camera_rig.gd" id="rig"]
+[ext_resource type="Script" path="res://controls/unit_selector.gd" id="selector"]
+[ext_resource type="Script" path="res://controls/unit_controller.gd" id="controller"]
+[ext_resource type="Script" path="res://ui/hud.gd" id="hud"]
+[ext_resource type="PackedScene" path="res://units/rifleman/rifleman.tscn" id="Rifleman"]
+[ext_resource type="PackedScene" path="res://units/medic/medic.tscn" id="Medic"]
+[ext_resource type="PackedScene" path="res://units/grenadier/grenadier.tscn" id="Grenadier"]
+
+[sub_resource type="BoxShape3D" id="floor_shape"]
+size = Vector3(30, 1, 30)
+
+[sub_resource type="StandardMaterial3D" id="floor_material"]
+albedo_color = Color(0.62, 0.5, 0.34, 1)
+
+[sub_resource type="BoxMesh" id="floor_mesh"]
+material = SubResource("floor_material")
+size = Vector3(30, 1, 30)
+
+[sub_resource type="Environment" id="environment"]
+background_mode = 1
+background_color = Color(0.55, 0.72, 0.9, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.7, 0.7, 0.7, 1)
+
+[node name="TestMap" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("environment")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.5, 0.866, 0, -0.866, 0.5, 0, 10, 0)
+
+[node name="Floor" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor"]
+shape = SubResource("floor_shape")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor"]
+mesh = SubResource("floor_mesh")
+
+[node name="Units" type="Node3D" parent="."]
+
+[node name="Ace" parent="Units" instance=ExtResource("Rifleman")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0, 6)
+team_id = 0
+unit_name = "Ace"
+
+[node name="Boots" parent="Units" instance=ExtResource("Rifleman")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 6)
+team_id = 0
+unit_name = "Boots"
+
+[node name="Doc" parent="Units" instance=ExtResource("Medic")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, 6)
+team_id = 0
+unit_name = "Doc"
+
+[node name="Boomer" parent="Units" instance=ExtResource("Grenadier")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0, 6)
+team_id = 0
+unit_name = "Boomer"
+
+[node name="Rex" parent="Units" instance=ExtResource("Rifleman")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -4.5, 0, -6)
+team_id = 1
+unit_name = "Rex"
+
+[node name="Dusty" parent="Units" instance=ExtResource("Rifleman")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -1.5, 0, -6)
+team_id = 1
+unit_name = "Dusty"
+
+[node name="Patch" parent="Units" instance=ExtResource("Medic")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 1.5, 0, -6)
+team_id = 1
+unit_name = "Patch"
+
+[node name="Tank" parent="Units" instance=ExtResource("Grenadier")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 4.5, 0, -6)
+team_id = 1
+unit_name = "Tank"
+
+[node name="TurnManager" type="Node" parent="." node_paths=PackedStringArray("units_root")]
+script = ExtResource("manager")
+units_root = NodePath("../Units")
+rules = ExtResource("rules")
+
+[node name="CameraRig" type="Node3D" parent="." node_paths=PackedStringArray("turn_manager")]
+script = ExtResource("rig")
+turn_manager = NodePath("../TurnManager")
+
+[node name="BirdCamera" type="Camera3D" parent="CameraRig"]
+
+[node name="UnitCamera" type="Camera3D" parent="CameraRig"]
+
+[node name="UnitSelector" type="Node3D" parent="." node_paths=PackedStringArray("turn_manager")]
+script = ExtResource("selector")
+turn_manager = NodePath("../TurnManager")
+
+[node name="UnitController" type="Node" parent="." node_paths=PackedStringArray("turn_manager")]
+script = ExtResource("controller")
+turn_manager = NodePath("../TurnManager")
+
+[node name="Hud" type="CanvasLayer" parent="." node_paths=PackedStringArray("turn_manager", "selector")]
+script = ExtResource("hud")
+turn_manager = NodePath("../TurnManager")
+selector = NodePath("../UnitSelector")
